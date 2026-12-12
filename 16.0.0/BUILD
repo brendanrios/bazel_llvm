@@ -3,6 +3,8 @@ package(default_visibility = ["//visibility:public"])
 
 licenses(["notice"])
 
+# Link against the packaged LLVM library directly. The archive's shared_libs
+# includes sanitizer libraries that are incompatible with Ubuntu 24.04.
 cc_library(
     name = "16.0.0",
     target_compatible_with = select({
@@ -29,8 +31,5 @@ cc_library(
     ],
     deps = [
         "@clang-llvm-16.0.0-x86_64-linux-gnu-ubuntu-18.04//:headers",
-        # Removed :shared_libs — it pulls in broken sanitizer libs from
-        # the Ubuntu 18.04 prebuilt that are incompatible with Ubuntu 24.04.
-        # libLLVM-16.so is linked directly via linkopts above instead.
     ],
 )
